@@ -1,0 +1,42 @@
+# Dependencies, build outputs and runtime files
+**/node_modules/
+linux-tools/
+**/dist/
+**/.next/
+**/.vinext/
+**/.wrangler/
+**/outputs/
+**/build/
+**/install/
+**/log/
+**/logs/
+ros_ws/vendor/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+**/.venv/
+**/coverage/
+**/*.tsbuildinfo
+**/.env*
+!**/.env.example
+# Local authoring tools and migration archives
+.agents/
+.codex/
+windows-migration-backup/
+*.zip
+*.bag
+*.db3
+*.mcap
+*.pcd
+.DS_Store
+*.pem
+*.key
+
+# Local release review checkout
+.release/
+OPEN_SOURCE_REVIEW.md
+
+# Local Codex / hosting configuration
+**/.codex/
+**/.agents/
+**/.openai/

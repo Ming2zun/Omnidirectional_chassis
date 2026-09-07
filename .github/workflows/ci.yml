@@ -1,0 +1,49 @@
+name: Build and test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.19.0'
+      - run: pnpm install --frozen-lockfile
+        working-directory: simworld
+      - run: pnpm test && pnpm exec tsc --noEmit --incremental false && pnpm build
+        working-directory: simworld
+  ros:
+    runs-on: ubuntu-22.04
+    container: ros:humble-ros-base-jammy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: '11.19.0'
+      - run: pnpm install --frozen-lockfile
+        working-directory: simworld
+      - run: |
+          apt-get update
+          apt-get install -y python3-pytest python3-yaml python3-colcon-common-extensions python3-rosdep
+          test -f /etc/ros/rosdep/sources.list.d/20-default.list || rosdep init
+          rosdep update --rosdistro humble
+          rosdep install --from-paths ros_ws/src --ignore-src -r -y --rosdistro humble
+      - shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          cd ros_ws
+          colcon build --symlink-install --parallel-workers 2 --cmake-args -DPython3_EXECUTABLE=/usr/bin/python3
+          source install/setup.bash
+          cd ..
+          PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest ros_ws/src/cotton_sim_bridge/test -q
+          mkdir -p simworld/outputs/linux
+          python3 ros_ws/scripts/check_steering_continuity.py
+          python3 ros_ws/scripts/check_fixed_front.py

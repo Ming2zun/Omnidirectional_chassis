@@ -1,0 +1,7 @@
+cotton_segmented_cloud:
+  ros__parameters:
+    min_z_m: 0.15       # Absolute height in map (ground is approximately Z=0).
+    radius_m: 80.0      # Horizontal distance from the current vehicle position.
+    voxel_size_m: 0.2
+    publish_hz: 1.0
+    max_voxels: 500000  # Memory cap; oldest inserted voxels are evicted if reached.

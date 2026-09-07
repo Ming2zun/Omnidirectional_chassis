@@ -1,0 +1,3 @@
+cotton_four_ws_controller:
+  ros__parameters:
+    boundary_hold_deg: 5.0

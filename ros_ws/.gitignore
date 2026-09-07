@@ -1,0 +1,8 @@
+/build/
+/install/
+/log/
+/vendor/
+/.venv/
+__pycache__/
+*.pyc
+/.pytest_cache/
